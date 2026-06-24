@@ -2,7 +2,6 @@
 #  ZECHO — Manager Module
 #  Handles: users, admins, bans, broadcasts, stats, threads
 #
-#  © @PHEONIX14  |  github.com/PHEONIX14
 #  Signature: ZCH-MGR-PH14-2026
 # ============================================================
 """
@@ -113,6 +112,26 @@ class _JSONStore:
     def set_thread(self, msg_id: int, user_id: int, orig_id: int = 0):
         self._data["threads"][str(msg_id)] = {"user_id": user_id, "orig_id": orig_id}
         self._save()
+
+    # ── history (message log) ────────────────────────────────
+    _MAX_HIST = 50
+
+    def add_history(self, uid: int, entry: Dict):
+        key = str(uid)
+        if "history" not in self._data:
+            self._data["history"] = {}
+        if key not in self._data["history"]:
+            self._data["history"][key] = []
+        self._data["history"][key].append(entry)
+        # trim to max
+        self._data["history"][key] = self._data["history"][key][-self._MAX_HIST:]
+        self._save()
+
+    def get_history(self, uid: int, limit: int = 20) -> List[Dict]:
+        key = str(uid)
+        if "history" not in self._data:
+            return []
+        return self._data["history"].get(key, [])[-limit:]
 
     # ── broadcasts ──────────────────────────────────────────
     def add_broadcast(self, record: Dict):
@@ -250,7 +269,6 @@ class Manager:
     """
     ZECHO Manager — single access point for all persistence.
 
-    Created by @PHEONIX14  |  github.com/PHEONIX14
     Module ID : ZCH-MGR-PH14-2026
     """
 
@@ -268,7 +286,7 @@ class Manager:
         ]
         log.info(
             f"[{_MODULE_ID}] Manager ready  |  backend={backend}"
-            f"  |  admins={self._admin_ids}"
+            f"  |  admins={len(self._admin_ids)} account(s)"
         )
 
     # ── integrity fingerprint ────────────────────────────────
@@ -342,6 +360,13 @@ class Manager:
     def all_users(self) -> List[Dict]:
         return self._store.all_users()
 
+    def find_by_username(self, username: str) -> Optional[Dict]:
+        username = username.lstrip("@").lower()
+        for u in self.all_users():
+            if u.get("username") and u["username"].lower() == username:
+                return u
+        return None
+
     def user_count(self) -> int:
         return self._store.user_count()
 
@@ -360,6 +385,13 @@ class Manager:
 
     def set_thread(self, msg_id: int, user_id: int, orig_id: int = 0):
         self._store.set_thread(msg_id, user_id, orig_id)
+
+    # ── history ──────────────────────────────────────────────
+    def add_history(self, uid: int, entry: Dict):
+        self._store.add_history(uid, entry)
+
+    def get_history(self, uid: int, limit: int = 20) -> List[Dict]:
+        return self._store.get_history(uid, limit)
 
     # ── broadcasts ───────────────────────────────────────────
     def log_broadcast(
@@ -398,6 +430,10 @@ class Manager:
             "author":        _AUTHOR,
         }
 
+    @staticmethod
+    def _escape_md(text: str) -> str:
+        return text.translate(str.maketrans({'_': '\\_', '*': '\\*', '`': '\\`', '[': '\\['}))
+
     # ── display ──────────────────────────────────────────────
     def user_card(self, uid: int) -> str:
         u = self.get_user(uid)
@@ -409,11 +445,11 @@ class Manager:
         return (
             f"[◆] *User Profile Card*\n"
             f"  ▸ ID        : `{u['id']}`\n"
-            f"  ▸ Name      : {name}\n"
-            f"  ▸ Username  : {uname}\n"
+            f"  ▸ Name      : {self._escape_md(name)}\n"
+            f"  ▸ Username  : {self._escape_md(uname)}\n"
             f"  ▸ Joined    : {joined}\n"
             f"  ▸ Messages  : {u.get('message_count',0)}\n"
             f"  ▸ Banned    : {'yes [⊗]' if u.get('is_banned') else 'no [⊕]'}\n"
             f"  ▸ Admin     : {'yes [◈]' if u.get('is_admin') else 'no'}\n"
-            f"  ▸ Note      : {u.get('note') or '—'}\n"
+            f"  ▸ Note      : {self._escape_md(u.get('note') or '—')}\n"
         )

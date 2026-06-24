@@ -7,11 +7,11 @@
       "last_name": null,
       "lang": "en",
       "joined": 1782314101.5775087,
-      "last_seen": 1782314545.0305867,
+      "last_seen": 1782318612.5964806,
       "is_banned": false,
       "ban_reason": null,
       "is_blocked": false,
-      "message_count": 4,
+      "message_count": 6,
       "is_admin": false,
       "note": "",
       "has_unreplied": false
@@ -39,14 +39,14 @@
       "last_name": null,
       "lang": "en",
       "joined": 1782314471.1443303,
-      "last_seen": 1782315214.3521934,
+      "last_seen": 1782318669.0513644,
       "is_banned": false,
       "ban_reason": null,
       "is_blocked": false,
-      "message_count": 0,
+      "message_count": 10,
       "is_admin": false,
       "note": "",
-      "has_unreplied": false
+      "has_unreplied": true
     },
     "8659512910": {
       "id": 8659512910,
@@ -55,11 +55,11 @@
       "last_name": null,
       "lang": "en",
       "joined": 1782314516.221197,
-      "last_seen": 1782315099.9653735,
+      "last_seen": 1782318502.6128242,
       "is_banned": false,
       "ban_reason": null,
       "is_blocked": false,
-      "message_count": 2,
+      "message_count": 8,
       "is_admin": false,
       "note": "",
       "has_unreplied": true
@@ -74,11 +74,43 @@
       "last_seen": 1782314582.5697355,
       "is_banned": false,
       "ban_reason": null,
-      "is_blocked": false,
+      "is_blocked": true,
       "message_count": 1,
       "is_admin": false,
       "note": "",
       "has_unreplied": true
+    },
+    "880255163": {
+      "id": 880255163,
+      "username": "Mac8i",
+      "first_name": "Mac",
+      "last_name": null,
+      "lang": "en",
+      "joined": 1782316300.1886735,
+      "last_seen": 1782318701.261373,
+      "is_banned": false,
+      "ban_reason": null,
+      "is_blocked": false,
+      "message_count": 8,
+      "is_admin": false,
+      "note": "",
+      "has_unreplied": true
+    },
+    "7660775044": {
+      "id": 7660775044,
+      "username": null,
+      "first_name": "\u1d04\u0280\u026a\ua731\u1d29\u028f\u028f\u1d0d\u1d07\u1d0f\u1d21\u1d21\u1d21\u1d0d\u1d0f\u029c\u029c\ud83d\ude1d",
+      "last_name": null,
+      "lang": "en",
+      "joined": 1782317577.6491299,
+      "last_seen": 1782317577.6491258,
+      "is_banned": false,
+      "ban_reason": null,
+      "is_blocked": false,
+      "message_count": 0,
+      "is_admin": false,
+      "note": "",
+      "has_unreplied": false
     }
   },
   "threads": {
@@ -97,11 +129,218 @@
     "24": {
       "user_id": 7604937384,
       "orig_id": 23
+    },
+    "65": {
+      "user_id": 880255163,
+      "orig_id": 63
+    },
+    "64": {
+      "user_id": 880255163,
+      "orig_id": 63
+    },
+    "72": {
+      "user_id": 880255163,
+      "orig_id": 69
+    },
+    "71": {
+      "user_id": 880255163,
+      "orig_id": 69
+    },
+    "81": {
+      "user_id": 8515935635,
+      "orig_id": 78
+    },
+    "80": {
+      "user_id": 8515935635,
+      "orig_id": 78
+    },
+    "83": {
+      "user_id": 880255163,
+      "orig_id": 79
+    },
+    "82": {
+      "user_id": 880255163,
+      "orig_id": 79
+    },
+    "106": {
+      "user_id": 880255163,
+      "orig_id": 104
+    },
+    "105": {
+      "user_id": 880255163,
+      "orig_id": 104
+    },
+    "120": {
+      "user_id": 8515935635,
+      "orig_id": 118
+    },
+    "119": {
+      "user_id": 8515935635,
+      "orig_id": 118
+    },
+    "123": {
+      "user_id": 8515935635,
+      "orig_id": 121
+    },
+    "122": {
+      "user_id": 8515935635,
+      "orig_id": 121
+    },
+    "170": {
+      "user_id": 8515935635,
+      "orig_id": 168
+    },
+    "169": {
+      "user_id": 8515935635,
+      "orig_id": 168
+    },
+    "173": {
+      "user_id": 8515935635,
+      "orig_id": 171
+    },
+    "172": {
+      "user_id": 8515935635,
+      "orig_id": 171
+    },
+    "178": {
+      "user_id": 880255163,
+      "orig_id": 176
+    },
+    "177": {
+      "user_id": 880255163,
+      "orig_id": 176
+    },
+    "205": {
+      "user_id": 8515935635,
+      "orig_id": 204
+    },
+    "206": {
+      "user_id": 8515935635,
+      "orig_id": 204
+    },
+    "208": {
+      "user_id": 8515935635,
+      "orig_id": 207
+    },
+    "209": {
+      "user_id": 8515935635,
+      "orig_id": 207
+    },
+    "217": {
+      "user_id": 8659512910,
+      "orig_id": 216
+    },
+    "218": {
+      "user_id": 8659512910,
+      "orig_id": 216
+    },
+    "223": {
+      "user_id": 8659512910,
+      "orig_id": 222
+    },
+    "224": {
+      "user_id": 8659512910,
+      "orig_id": 222
+    },
+    "231": {
+      "user_id": 8659512910,
+      "orig_id": 230
+    },
+    "232": {
+      "user_id": 8659512910,
+      "orig_id": 230
+    },
+    "240": {
+      "user_id": 8659512910,
+      "orig_id": 239
+    },
+    "241": {
+      "user_id": 8659512910,
+      "orig_id": 239
+    },
+    "244": {
+      "user_id": 880255163,
+      "orig_id": 243
+    },
+    "245": {
+      "user_id": 880255163,
+      "orig_id": 243
+    },
+    "247": {
+      "user_id": 7604937384,
+      "orig_id": 246
+    },
+    "248": {
+      "user_id": 7604937384,
+      "orig_id": 246
+    },
+    "254": {
+      "user_id": 8515935635,
+      "orig_id": 252
+    },
+    "255": {
+      "user_id": 8515935635,
+      "orig_id": 252
+    },
+    "256": {
+      "user_id": 8515935635,
+      "orig_id": 253
+    },
+    "257": {
+      "user_id": 8515935635,
+      "orig_id": 253
+    },
+    "259": {
+      "user_id": 880255163,
+      "orig_id": 258
+    },
+    "260": {
+      "user_id": 880255163,
+      "orig_id": 258
     }
   },
-  "broadcasts": [],
+  "broadcasts": [
+    {
+      "text": "if u see this msg send me a screenshot of this",
+      "sent_at": 1782318057.3368604,
+      "sent_to": 5,
+      "failed": 2,
+      "author_id": 7604937384
+    }
+  ],
   "meta": {
     "created": 1782312939.4715226,
     "author": "@PHEONIX14"
+  },
+  "history": {
+    "880255163": [
+      {
+        "role": "user",
+        "text": "",
+        "time": 1782318576.2850523
+      },
+      {
+        "role": "admin",
+        "text": "cool it works",
+        "time": 1782318613.5671296
+      },
+      {
+        "role": "user",
+        "text": "Cool",
+        "time": 1782318701.2643528
+      }
+    ],
+    "8515935635": [
+      {
+        "role": "user",
+        "text": "Hiiii",
+        "time": 1782318666.8204708
+      },
+      {
+        "role": "user",
+        "text": "Baeee",
+        "time": 1782318669.0522654
+      }
+    ]
   }
 }

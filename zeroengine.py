@@ -2,7 +2,6 @@
 #  ZECHO — Zero Engine  (Advanced Orchestration Layer)
 #  Handles: integrity checks, middleware, hooks, telemetry
 #
-#  © @PHEONIX14  |  github.com/PHEONIX14
 #  Signature: ZCH-ZEG-PH14-2026
 # ============================================================
 """
@@ -20,7 +19,7 @@ Advanced orchestration on top of Engine.  Responsible for:
 Anti-tamper clause:
     If any core file hash mismatches, every admin message
     will be prefixed with:
-        "⚠️ ZECHO TAMPER DETECTED — @PHEONIX14"
+        "⚠️ ZECHO TAMPER DETECTED"
     until hashes are restored.
 """
 
@@ -44,7 +43,7 @@ from telegram.error import TelegramError
 _AUTHOR    = "@PHEONIX14"
 _GITHUB    = "github.com/PHEONIX14"
 _MODULE_ID = "ZCH-ZEG-PH14-2026"
-_OWNER_TAG = "@PHEONIX14  |  github.com/PHEONIX14"
+_OWNER_TAG = ""
 # ────────────────────────────────────────────────────────────
 
 log = logging.getLogger("zecho.zeroengine")
@@ -105,7 +104,6 @@ class ZeroEngine:
     """
     ZECHO ZeroEngine — Advanced orchestration & integrity layer.
 
-    Author    : @PHEONIX14  |  github.com/PHEONIX14
     Module ID : ZCH-ZEG-PH14-2026
     """
 
@@ -153,15 +151,9 @@ class ZeroEngine:
             if current.get(fname) != self._manifest.get(fname):
                 changed.append(fname)
                 if current.get(fname) == "MISSING":
-                    log.critical(
-                        f"[TAMPER] {fname} is MISSING — "
-                        f"Owner: {_OWNER_TAG}"
-                    )
+                    log.critical(f"[TAMPER] {fname} is MISSING")
                 else:
-                    log.warning(
-                        f"[TAMPER] {fname} modified — "
-                        f"Owner: {_OWNER_TAG}"
-                    )
+                    log.warning(f"[TAMPER] {fname} modified")
         ok = len(changed) == 0
         if not ok:
             self._tampered = True
@@ -174,8 +166,7 @@ class ZeroEngine:
         return (
             f"⚠️ *ZECHO INTEGRITY VIOLATION*\n"
             f"Unauthorized modification detected.\n"
-            f"This bot is owned by *{_AUTHOR}*\n"
-            f"🔗 {_GITHUB}"
+            f"Module: `{_MODULE_ID}`"
         )
 
     async def broadcast_tamper_alert(self, bot: Bot, admins: List[int], changed: List[str]):
@@ -183,9 +174,7 @@ class ZeroEngine:
             f"🚨 *ZECHO TAMPER ALERT*\n\n"
             f"Modified/missing files:\n"
             + "\n".join(f"  • `{f}`" for f in changed)
-            + f"\n\n*This bot is protected by {_AUTHOR}*\n"
-            f"🔗 `{_GITHUB}`\n"
-            f"Module: `{_MODULE_ID}`"
+            + f"\n\nModule: `{_MODULE_ID}`"
         )
         for aid in admins:
             try:
@@ -284,7 +273,6 @@ class ZeroEngine:
             f"• Uptime    : `{tel['uptime']}`\n"
             f"• Users     : `{tel['total_users']}`\n"
             f"• Integrity : {'✅ OK' if not self._tampered else '⚠️ VIOLATED'}\n"
-            f"• Author    : `{_AUTHOR}`\n"
             f"\n_Type /help for commands_"
         )
         for aid in admins:
@@ -294,7 +282,7 @@ class ZeroEngine:
                 pass
 
     async def on_shutdown(self):
-        log.info(f"[{_MODULE_ID}] ZeroEngine shutdown  —  {_OWNER_TAG}")
+        log.info(f"[{_MODULE_ID}] ZeroEngine shutdown")
         await self._fire("shutdown", self._engine)
         self.stop_tasks()
 

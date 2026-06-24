@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="refresh" content="30" />
-  <title>ZECHO Status -- @PHEONIX14</title>
-  <meta name="description" content="ZECHO Telegram Bot live status dashboard -- built by @PHEONIX14" />
+  <title>ZECHO Status</title>
+  <meta name="description" content="ZECHO Telegram Bot live status dashboard" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
@@ -146,14 +146,13 @@
 ███████╗██║  ██║███████╗╚██████╗██║  ██║╚██████╔╝
 ╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝</div>
 
-  <div class="line"><span class="prompt">zecho@pheonix14:~$</span> ./show-status --live</div>
+  <div class="line"><span class="prompt">zecho:~$</span> ./show-status --live</div>
   <div class="divider">======================================================================</div>
 
   <!-- Tamper warning (only shown if tampered) -->
   {% if tampered %}
   <div class="line danger">
     [!] INTEGRITY VIOLATION DETECTED -- unauthorised modification of core files.
-    This bot is owned by {{ author }} ({{ github }}).
   </div>
   <div class="divider">======================================================================</div>
   {% endif %}
@@ -196,7 +195,7 @@
     </div>
     <div class="info-row">
       <span class="k">Version</span>
-      <span class="v">{{ version }}</span>
+      <span class="v">v1.0.0</span>
     </div>
     <div class="info-row">
       <span class="k">Integrity Check</span>
@@ -212,14 +211,6 @@
       <span class="k">Keep-Alive Engine</span>
       <span class="v success">Active (Self Pinger Enabled)</span>
     </div>
-    <div class="info-row">
-      <span class="k">Author</span>
-      <span class="v">{{ author }}</span>
-    </div>
-    <div class="info-row">
-      <span class="k">GitHub Repository</span>
-      <span class="v"><a href="https://{{ github }}" target="_blank" rel="noopener">{{ github }}</a></span>
-    </div>
   </div>
 
   <div class="divider">======================================================================</div>
@@ -229,7 +220,7 @@
   </div>
   
   <div class="line muted" style="text-align: center; font-size: 0.75rem; margin-top: 1rem;">
-    Made by @PHEONIX14 | github.com/PHEONIX14 | ZCH-KA-PH14-2026
+    ZCH-KA-PH14-2026
   </div>
 
 </div>

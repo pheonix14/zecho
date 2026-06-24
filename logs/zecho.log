@@ -1,166 +1,37 @@
-2026-06-24 20:25:39  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[123456789]
-2026-06-24 20:25:39  [CRI]  zecho.zero                    Fatal: 'charmap' codec can't encode characters in position 0-61: character maps to <undefined> — @PHEONIX14
-2026-06-24 20:26:33  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[123456789]
-2026-06-24 20:26:33  [INF]  zecho.zero                    ┌── ZECHO starting ──────────────────────────────────────
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  Author  : @PHEONIX14
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  GitHub  : github.com/PHEONIX14
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  Module  : ZCH-ZERO-PH14-2026
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  Token   : 8968047689…TKmac
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  Admins  : 123456789
-2026-06-24 20:26:33  [INF]  zecho.zero                    │  Port    : 8080  (keep-alive)
-2026-06-24 20:26:33  [INF]  zecho.zero                    └────────────────────────────────────────────────────────
-2026-06-24 20:26:33  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:26:33  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:26:34  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built — @@PHEONIX14
-2026-06-24 20:26:34  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:26:40  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:26:40  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:26:40  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:26:40  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:26:41  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
+2026-06-24 21:59:29  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[7604937384]
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;141m│  Admins  : 7604937384[0m
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 21:59:29  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 21:59:29  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on port 8080
+2026-06-24 21:59:29  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 21:59:30  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 21:59:30  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 21:59:31  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 21:59:31  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 21:59:31  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 21:59:31  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 21:59:32  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
 └────────────────────────────────────────────────────
-2026-06-24 20:41:56  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[123456789]
-2026-06-24 20:41:56  [INF]  zecho.zero                    ┌── ZECHO starting ──────────────────────────────────────
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  Author  : @PHEONIX14
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  GitHub  : github.com/PHEONIX14
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  Module  : ZCH-ZERO-PH14-2026
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  Token   : 8968047689…TKmac
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  Admins  : 123456789
-2026-06-24 20:41:56  [INF]  zecho.zero                    │  Port    : 8080  (keep-alive)
-2026-06-24 20:41:56  [INF]  zecho.zero                    └────────────────────────────────────────────────────────
-2026-06-24 20:41:56  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:41:56  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:41:56  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:41:56  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:42:04  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine shutdown  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:42:04  [CRI]  zecho.zero                    Fatal: Timed out — @PHEONIX14
-2026-06-24 20:44:41  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[123456789]
-2026-06-24 20:44:41  [INF]  zecho.zero                    ┌── ZECHO starting ──────────────────────────────────────
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  Author  : @PHEONIX14
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  GitHub  : github.com/PHEONIX14
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  Module  : ZCH-ZERO-PH14-2026
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  Token   : 8968047689…TKmac
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  Admins  : 123456789
-2026-06-24 20:44:41  [INF]  zecho.zero                    │  Port    : 8080  (keep-alive)
-2026-06-24 20:44:41  [INF]  zecho.zero                    └────────────────────────────────────────────────────────
-2026-06-24 20:44:41  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:44:41  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:44:41  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:44:41  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:44:46  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:44:46  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:44:46  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:44:46  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:44:48  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
+2026-06-24 21:59:44  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
+2026-06-24 22:00:13  [INF]  zecho.engine                  Replied to 880255163 via thread (orig=243)
+2026-06-24 22:02:50  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:02:50  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:02:50  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on port 8080
+2026-06-24 22:02:50  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:02:51  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:02:51  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:02:52  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:02:52  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:02:52  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:02:52  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:02:52  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
 └────────────────────────────────────────────────────
-2026-06-24 20:44:53  [ERR]  telegram.ext.Application      No error handlers are registered, logging exception.
-2026-06-24 20:44:56  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
-2026-06-24 20:45:02  [ERR]  zecho.engine                  Forward to admin 123456789 failed: Chat not found
-2026-06-24 20:45:52  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[123456789]
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;141m│  Author  : @PHEONIX14[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;51m│  GitHub  : github.com/PHEONIX14[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;141m│  Admins  : 123456789[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
-2026-06-24 20:45:52  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
-2026-06-24 20:45:52  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:45:52  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:45:52  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:45:52  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:45:55  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:45:55  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:45:55  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:45:55  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:45:56  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
-└────────────────────────────────────────────────────
-2026-06-24 20:46:07  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
-2026-06-24 20:46:26  [ERR]  zecho.engine                  Forward to admin 123456789 failed: Chat not found
-2026-06-24 20:46:52  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine shutdown  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:46:55  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[]
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;141m│  Author  : @PHEONIX14[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;51m│  GitHub  : github.com/PHEONIX14[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;141m│  Admins  : [0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
-2026-06-24 20:46:55  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
-2026-06-24 20:46:55  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:46:55  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:46:56  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:46:56  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:46:57  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:46:57  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:46:57  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:46:57  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:46:57  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
-└────────────────────────────────────────────────────
-2026-06-24 20:47:10  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
-2026-06-24 20:47:15  [INF]  zecho.zero                    Stopped by user — @PHEONIX14
-2026-06-24 20:47:17  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[7604937384]
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;141m│  Author  : @PHEONIX14[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;51m│  GitHub  : github.com/PHEONIX14[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;141m│  Admins  : 7604937384[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
-2026-06-24 20:47:17  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
-2026-06-24 20:47:17  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:47:17  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:47:17  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:47:17  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:47:18  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:47:18  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:47:18  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:47:18  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:47:19  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
-└────────────────────────────────────────────────────
-2026-06-24 20:47:32  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
-2026-06-24 20:53:03  [ERR]  zecho.engine                  Forward to admin 7604937384 failed: Can't parse entities: can't find end of the entity starting at byte offset 134
-2026-06-24 20:53:19  [ERR]  zecho.engine                  Forward to admin 7604937384 failed: Can't parse entities: can't find end of the entity starting at byte offset 162
-2026-06-24 20:59:09  [INF]  zecho.zero                    Stopped by user — @PHEONIX14
-2026-06-24 20:59:10  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[7604937384]
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;141m│  Author  : @PHEONIX14[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;51m│  GitHub  : github.com/PHEONIX14[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;141m│  Admins  : 7604937384[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
-2026-06-24 20:59:10  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
-2026-06-24 20:59:10  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:59:10  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:59:11  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:59:11  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:59:16  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine shutdown  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:59:16  [CRI]  zecho.zero                    Fatal: Timed out — @PHEONIX14
-2026-06-24 20:59:44  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=[7604937384]
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;141m│  Author  : @PHEONIX14[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;51m│  GitHub  : github.com/PHEONIX14[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;141m│  Admins  : 7604937384[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
-2026-06-24 20:59:44  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
-2026-06-24 20:59:44  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on :8080  —  @PHEONIX14
-2026-06-24 20:59:44  [INF]  zecho.zero                    Keep-alive server started — status page is live
-2026-06-24 20:59:45  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built  --  PHEONIX14
-2026-06-24 20:59:45  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
-2026-06-24 20:59:45  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
-2026-06-24 20:59:45  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0 by @PHEONIX14  (2 handlers)
-2026-06-24 20:59:45  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
-2026-06-24 20:59:45  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  @PHEONIX14  |  github.com/PHEONIX14
-2026-06-24 20:59:46  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
-│  @PHEONIX14  |  github.com/PHEONIX14
-└────────────────────────────────────────────────────
-2026-06-24 20:59:59  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
-2026-06-24 21:01:40  [ERR]  zecho.engine                  Forward to admin 7604937384 failed: Can't parse entities: can't find end of the entity starting at byte offset 162
+2026-06-24 22:03:05  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.

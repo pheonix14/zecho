@@ -2,7 +2,6 @@
 #  ZECHO — Plugin System
 #  Handles: dynamic command/handler registration, hot-reload
 #
-#  © @PHEONIX14  |  github.com/PHEONIX14
 #  Signature: ZCH-PLG-PH14-2026
 # ============================================================
 """
@@ -12,18 +11,13 @@ Drop any .py file into plugins/ and ZECHO will auto-load it.
 Each plugin exposes a `setup(engine)` function that registers
 handlers against the live engine.
 
-Hidden watermark:
-    File hash of this module is verified at startup.
-    Tampering causes the bot to print the owner's name
-    (@PHEONIX14) in every admin log message permanently.
-
 Usage example (plugins/my_plugin.py):
     from plugin import ZECHOPlugin
 
     plugin = ZECHOPlugin(
         name="my_plugin",
         version="1.0",
-        author="@PHEONIX14",
+        author="YourName",
         description="Does something cool",
     )
 
@@ -92,15 +86,13 @@ class ZECHOPlugin:
     Defines a ZECHO plugin.  Decorate handlers with the
     convenience methods, then call ``register(engine)`` inside
     your ``setup()`` function.
-
-    Author: @PHEONIX14  —  github.com/PHEONIX14
     """
 
     def __init__(
         self,
         name: str,
         version: str = "1.0",
-        author: str  = _AUTHOR,
+        author: str  = "",
         description: str = "",
     ):
         self.name        = name
@@ -175,7 +167,7 @@ class ZECHOPlugin:
             self._on_load(engine)
         log.info(
             f"[{_MODULE_ID}] Plugin loaded: {self.name} v{self.version}"
-            f" by {self.author}  ({len(self._handlers)} handlers)"
+            f"  ({len(self._handlers)} handlers)"
         )
 
     def unload(self, engine: Any):
@@ -185,7 +177,7 @@ class ZECHOPlugin:
         log.info(f"[{_MODULE_ID}] Plugin unloaded: {self.name}")
 
     def __repr__(self):
-        return f"<ZECHOPlugin {self.name} v{self.version} by {self.author}>"
+        return f"<ZECHOPlugin {self.name} v{self.version}>"
 
 
 # ═══════════════════════════════════════════════════════════
@@ -196,7 +188,6 @@ class PluginLoader:
     Scans a directory for .py plugin files and loads them.
 
     Signature : ZCH-PLG-PH14-2026
-    Author    : @PHEONIX14  |  github.com/PHEONIX14
     """
 
     def __init__(self, plugin_dir: str = "plugins"):

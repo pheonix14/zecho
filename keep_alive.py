@@ -2,7 +2,6 @@
 #  ZECHO — Keep-Alive Web Server
 #  Serves status.html so Render stays awake + UptimeRobot pings
 #
-#  © @PHEONIX14  |  github.com/PHEONIX14
 #  Signature: ZCH-KA-PH14-2026
 # ============================================================
 """
@@ -13,8 +12,6 @@ On Render (free tier) this prevents the dyno from sleeping.
 
 Point UptimeRobot at:   https://your-app.onrender.com/health
 Status page lives at:   https://your-app.onrender.com/
-
-Author : @PHEONIX14  |  github.com/PHEONIX14
 """
 
 from __future__ import annotations
@@ -153,5 +150,5 @@ def keep_alive():
 
     import logging
     logging.getLogger("zecho.keepalive").info(
-        f"[{_MODULE_ID}] Keep-alive server started on :{port}  —  {_AUTHOR}"
+        f"[{_MODULE_ID}] Keep-alive server started on port {port}"
     )

@@ -3,7 +3,6 @@
 #  ZECHO  --  main.py
 #  Render / GitHub deployment entry point
 #
-#  MADE BY  PHEONIX14  |  github.com/PHEONIX14
 #  Signature : ZCH-MAIN-PH14-2026
 # ==============================================================
 """

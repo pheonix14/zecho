@@ -3,7 +3,6 @@
 #  ZECHO — Zero  (Main Entry Point)
 #  Telegram Bot Management System — Livegram Killer
 #
-#  © @PHEONIX14  |  github.com/PHEONIX14
 #  Signature: ZCH-ZERO-PH14-2026
 # ============================================================
 from __future__ import annotations
@@ -91,15 +90,6 @@ _ZECHO_PIXEL = r"""
 ███████╗██║  ██║███████╗╚██████╗██║  ██║╚██████╔╝
 ╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝"""
 
-_PH14_PIXEL = r"""
-██████╗ ██╗  ██╗███████╗ ██████╗ ███╗   ██╗██╗██╗  ██╗ ██╗  ██╗
-██╔══██╗██║  ██║██╔════╝██╔═══██╗████╗  ██║██║╚██╗██╔╝ ╚██╗██╔╝
-██████╔╝███████║█████╗  ██║   ██║██╔██╗ ██║██║ ╚███╔╝   ╚███╔╝
-██╔═══╝ ██╔══██║██╔══╝  ██║   ██║██║╚██╗██║██║ ██╔██╗   ██╔██╗
-██║     ██║  ██║███████╗╚██████╔╝██║ ╚████║██║██╔╝ ██╗ ██╔╝ ██╗
-╚═╝     ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝"""
-
-
 def _print_banner():
     """Print the glorious coloured pixelized boot banner."""
     tty = hasattr(sys.stdout, "isatty") and sys.stdout.isatty()
@@ -123,25 +113,9 @@ def _print_banner():
         print(col(c, "  " + line))
 
     print()
-    # PHEONIX14 in pink gradient
-    ph_lines = _PH14_PIXEL.strip("\n").splitlines()
-    ph_cols  = ["38;5;213", "38;5;219", "38;5;225", "38;5;219",
-                "38;5;213", "38;5;207"]
-    for i, line in enumerate(ph_lines):
-        c = ph_cols[min(i, len(ph_cols)-1)]
-        print(col(c, "  " + line))
-
-    print()
     print(col("38;5;240", "  " + "─" * (width - 2)))
-
-    # taglines
-    made   = col("38;5;141", "  ★ MADE BY ")
-    author = col("1;38;5;213", "@PHEONIX14")
-    gh     = col("38;5;51",  "  github.com/PHEONIX14")
-    ver    = col("38;5;240", "  v1.0.0  |  ZCH-ZERO-PH14-2026")
+    ver    = col("38;5;240", "  v1.0.0")
     desc   = col("38;5;147", "  Telegram Bot Management System")
-    print(made + author)
-    print(gh)
     print(desc)
     print(ver)
 
@@ -154,10 +128,7 @@ def _print_banner():
 #  Coloured log formatter
 # ═══════════════════════════════════════════════════════════
 class ZECHOFormatter(logging.Formatter):
-    """
-    Beautiful colour-coded log formatter.
-    ZECHO by @PHEONIX14.
-    """
+    """Colour-coded log formatter."""
 
     _LEVEL_CFG = {
         logging.DEBUG:    ("\033[38;5;240m", "DBG",  "38;5;240"),
@@ -265,15 +236,12 @@ def _self_check():
             f"\n{'━'*60}\n"
             f"  ZECHO INTEGRITY VIOLATION\n"
             f"  Missing files: {missing}\n"
-            f"  This bot is protected by {_AUTHOR}\n"
-            f"  {_GITHUB}\n"
             f"  Module: {_MODULE_ID}\n"
             f"{'━'*60}\n"
         )
         print(msg, file=sys.stderr)
         raise RuntimeError(
-            f"Missing critical files {missing} — "
-            f"This bot is owned by {_AUTHOR} ({_GITHUB})"
+            f"Missing critical files {missing} — integrity violation"
         )
 
 
@@ -290,11 +258,9 @@ def _startup_lines():
     port   = os.getenv("PORT", "8080")
 
     log.info(c("38;5;51",  f"┌── ZECHO starting ──────────────────────────────────────"))
-    log.info(c("38;5;141", f"│  Author  : {_AUTHOR}"))
-    log.info(c("38;5;51",  f"│  GitHub  : {_GITHUB}"))
     log.info(c("38;5;240", f"│  Module  : {_MODULE_ID}"))
     log.info(c("38;5;51",  f"│  Token   : {masked}"))
-    log.info(c("38;5;141", f"│  Admins  : {admins}"))
+    log.info(c("38;5;141", f"│  Admins  : {len(admins)} account(s)"))
     log.info(c("38;5;240", f"│  Port    : {port}  (keep-alive)"))
     log.info(c("38;5;51",  f"└────────────────────────────────────────────────────────"))
 
@@ -306,7 +272,6 @@ class ZECHO:
     """
     Root orchestrator for the ZECHO bot system.
 
-    Author    : @PHEONIX14  |  github.com/PHEONIX14
     Module ID : ZCH-ZERO-PH14-2026
     """
 
@@ -314,9 +279,7 @@ class ZECHO:
         # ── Required config ──────────────────────────────────
         self._token = os.getenv("BOT_TOKEN", "")
         if not self._token:
-            raise ValueError(
-                f"BOT_TOKEN is not set in .env — {_AUTHOR} requires a valid token."
-            )
+            raise ValueError("BOT_TOKEN is not set in .env")
 
         raw_admins   = os.getenv("ADMIN_IDS", "")
         self._admins = [
@@ -367,7 +330,6 @@ class ZECHO:
 
         log.info(
             f"┌── BOT LIVE ─────────────────────────────────────────\n"
-            f"│  {_AUTHOR}  |  {_GITHUB}\n"
             f"└────────────────────────────────────────────────────"
         )
 
@@ -433,7 +395,6 @@ def main():
 
     parser = argparse.ArgumentParser(
         description="ZECHO — Telegram Bot Management System",
-        epilog=f"Made by {_AUTHOR} ({_GITHUB})",
     )
     parser.add_argument(
         "--webhook",
@@ -443,7 +404,7 @@ def main():
     parser.add_argument(
         "--version",
         action="version",
-        version=f"ZECHO v1.0.0 by {_AUTHOR}",
+        version="ZECHO v1.0.0",
     )
     args = parser.parse_args()
 
@@ -451,9 +412,9 @@ def main():
         bot = ZECHO()
         bot.run(webhook=args.webhook)
     except KeyboardInterrupt:
-        log.info(f"Stopped by user — {_AUTHOR}")
+        log.info("Stopped by user")
     except Exception as exc:
-        log.critical(f"Fatal: {exc} — {_AUTHOR}", exc_info=True)
+        log.critical(f"Fatal: {exc}", exc_info=True)
         sys.exit(1)
 
 

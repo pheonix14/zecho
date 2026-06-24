@@ -3,7 +3,6 @@
 #  ZECHO  --  engine.py
 #  Core bot engine: routing, forwarding, commands, rate-limit
 #
-#  MADE BY  PHEONIX14  |  github.com/PHEONIX14
 #  Signature : ZCH-ENG-PH14-2026
 # ==============================================================
 """
@@ -39,6 +38,7 @@ import asyncio
 import logging
 import os
 import time
+from datetime import datetime, timezone
 from collections import defaultdict, deque
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -50,7 +50,7 @@ from telegram import (
     Update,
 )
 from telegram.constants import ParseMode
-from telegram.error import Forbidden, TelegramError
+from telegram.error import Conflict, Forbidden, TelegramError
 from telegram.ext import (
     Application,
     CallbackQueryHandler,
@@ -99,7 +99,6 @@ class Engine:
     """
     ZECHO Core Engine.
 
-    MADE BY  PHEONIX14  |  github.com/PHEONIX14
     Module   ZCH-ENG-PH14-2026
     """
 
@@ -139,6 +138,7 @@ class Engine:
         self._handlers:   Dict[str, List[Tuple[Handler, str]]] = defaultdict(list)
         self._middleware: List[Callable] = []
         self._app: Optional[Application] = None
+        self._seen_updates: set = set()
 
     @staticmethod
     def signature() -> str:
@@ -147,6 +147,7 @@ class Engine:
     # ── build PTB application ─────────────────────────────────
     def build(self) -> Application:
         self._app = Application.builder().token(self._token).build()
+        self._app.add_error_handler(self._on_error)
 
         cmds = [
             ("start",     self._cmd_start),
@@ -168,6 +169,7 @@ class Engine:
             ("unreplied", self._cmd_unreplied),
             ("unread",    self._cmd_unreplied),
             ("send",      self._cmd_send),
+            ("history",   self._cmd_history),
         ]
         for name, handler in cmds:
             self._app.add_handler(CommandHandler(name, handler))
@@ -177,7 +179,7 @@ class Engine:
             MessageHandler(filters.ALL & ~filters.COMMAND, self._on_message)
         )
 
-        log.info(f"[{_MODULE_ID}] Application built  --  {_AUTHOR}")
+        log.info(f"[{_MODULE_ID}] Application built")
         return self._app
 
     # ── plugin registry ───────────────────────────────────────
@@ -216,6 +218,14 @@ class Engine:
             log.error(f"Send to {uid} failed: {e}")
         return None
 
+    # ── error handler ──────────────────────────────────────────
+    async def _on_error(self, update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+        exc = ctx.error
+        if isinstance(exc, Conflict):
+            log.debug(f"Bot instance conflict — {exc}")
+        elif isinstance(exc, TelegramError):
+            log.warning(f"Telegram API error: {exc}")
+
     # ==========================================================
     #  Message handler  (user -> admin inbox)
     # ==========================================================
@@ -226,7 +236,15 @@ class Engine:
             return
 
         uid = user.id
+
+        # deduplicate — same update_id means same message delivered twice
+        if update.update_id in self._seen_updates:
+            log.warning(f"Dropped duplicate update {update.update_id} from {uid}")
+            return
+        self._seen_updates.add(update.update_id)
+
         self.manager.touch_user(user)
+        log.debug(f"Message from {uid} (admin={self._is_admin(uid)}) — update_id={update.update_id}")
 
         # admin replying via thread
         if self._is_admin(uid) and msg.reply_to_message:
@@ -259,11 +277,24 @@ class Engine:
         self.manager.increment_messages(uid)
         if not self._is_admin(uid):
             self.manager.set_unreplied(uid, True)
+            self.manager.add_history(uid, {
+                "role": "user", "text": msg.text or msg.caption or "",
+                "time": time.time(),
+            })
         await self._forward_to_admins(msg, user, ctx.bot)
 
     async def _forward_to_admins(self, msg: Message, user: Any, bot: Bot):
         uid   = user.id
         card  = self.manager.user_card(uid)
+
+        # try to get profile photo
+        pfp = None
+        try:
+            photos = await bot.get_user_profile_photos(uid, limit=1)
+            if photos and photos.photos:
+                pfp = photos.photos[0][-1].file_id
+        except TelegramError:
+            pass
 
         header = (
             f"{self.S_MSG} *New Message Received*\n\n"
@@ -278,23 +309,41 @@ class Engine:
 
         for aid in self._admins:
             try:
-                hdr = await bot.send_message(
-                    aid, header,
-                    parse_mode=ParseMode.MARKDOWN,
-                    reply_markup=keyboard,
-                )
-                fwd = await msg.forward(aid)
-                if fwd:
-                    self.manager.set_thread(fwd.message_id, uid, msg.message_id)
-                    self.manager.set_thread(hdr.message_id, uid, msg.message_id)
+                if pfp:
+                    hdr = await bot.send_photo(
+                        aid, pfp, caption=header,
+                        parse_mode=ParseMode.MARKDOWN,
+                        reply_markup=keyboard,
+                    )
+                else:
+                    hdr = await bot.send_message(
+                        aid, header,
+                        parse_mode=ParseMode.MARKDOWN,
+                        reply_markup=keyboard,
+                    )
+                self.manager.set_thread(hdr.message_id, uid, msg.message_id)
+                log.debug(f"Header sent to admin {aid} (msg_id={hdr.message_id}) for user {uid}")
             except Forbidden:
                 log.warning(f"Admin {aid} blocked the bot")
+                continue
             except TelegramError as e:
-                log.error(f"Forward to admin {aid} failed: {e}")
+                log.error(f"Send header to admin {aid} failed: {e}")
+                continue
+            try:
+                fwd = await msg.forward(aid, read_timeout=60)
+                if fwd:
+                    self.manager.set_thread(fwd.message_id, uid, msg.message_id)
+                    log.debug(f"Forward sent to admin {aid} (fwd_id={fwd.message_id}) for user {uid}")
+            except Forbidden:
+                log.warning(f"Forward to admin {aid} blocked")
+            except TelegramError as e:
+                log.error(f"Forward message to admin {aid} failed: {e}")
 
     async def _admin_reply(self, msg: Message, ctx: ContextTypes.DEFAULT_TYPE):
         uid = self.manager.get_thread(msg.reply_to_message.message_id)
+        log.debug(f"Admin reply: reply_to={msg.reply_to_message.message_id} → uid={uid}")
         if not uid:
+            log.warning(f"No thread for msg {msg.reply_to_message.message_id}")
             await msg.reply_text(f"{self.S_WARN} Cannot find user for this message.")
             return
         orig_id = self.manager.get_thread_orig(msg.reply_to_message.message_id)
@@ -306,6 +355,11 @@ class Engine:
             else:
                 await msg.copy(uid)
             self.manager.set_unreplied(uid, False)
+            self.manager.add_history(uid, {
+                "role": "admin", "text": msg.text or msg.caption or "",
+                "time": time.time(),
+            })
+            log.info(f"Replied to {uid} via thread (orig={orig_id})")
             await msg.reply_text(
                 f"{self.S_OK} Replied to *{name}* (`{uid}`)",
                 parse_mode=ParseMode.MARKDOWN,
@@ -327,11 +381,17 @@ class Engine:
         uid_admin = update.effective_user.id
         await query.answer()
 
+        # deduplicate
+        if update.update_id in self._seen_updates:
+            return
+        self._seen_updates.add(update.update_id)
+
         if not self._is_admin(uid_admin):
             await query.answer(f"{self.S_ERR} Admins only.", show_alert=True)
             return
 
         data = query.data or ""
+        log.debug(f"Callback from admin {uid_admin}: {data}  (update_id={update.update_id})")
 
         # plugin callbacks first
         for handler, _ in self._handlers.get("callback", []):
@@ -347,6 +407,7 @@ class Engine:
             u   = self.manager.get_user(uid)
             n   = u.get("first_name", str(uid)) if u else str(uid)
             self.manager.set_thread(query.message.message_id, uid)
+            log.info(f"Reply thread set: msg={query.message.message_id} → user={uid}")
             await query.message.reply_text(
                 f"{self.S_MSG} Reply to *{n}* (`{uid}`) -- send your message now.",
                 parse_mode=ParseMode.MARKDOWN,
@@ -364,6 +425,14 @@ class Engine:
         elif data.startswith("info:"):
             uid  = int(data.split(":")[1])
             card = self.manager.user_card(uid)
+            try:
+                photos = await ctx.bot.get_user_profile_photos(uid, limit=1)
+                if photos and photos.photos:
+                    pfp = photos.photos[0][-1].file_id
+                    await query.message.reply_photo(pfp, caption=card, parse_mode=ParseMode.MARKDOWN)
+                    return
+            except TelegramError:
+                pass
             await query.message.reply_text(card, parse_mode=ParseMode.MARKDOWN)
 
     # ==========================================================
@@ -382,16 +451,9 @@ class Engine:
                 f"*Commands*\n"
                 f"  /stats       -- Bot statistics\n"
                 f"  /broadcast   -- Send to all users\n"
-                f"  /ban <id>    -- Ban a user\n"
-                f"  /unban <id>  -- Unban a user\n"
                 f"  /info <id>   -- User card\n"
                 f"  /note <id>   -- Add note\n"
                 f"  /users       -- List users\n"
-                f"  /plugins     -- List plugins\n"
-                f"  /reload <n>  -- Reload plugin\n"
-                f"  /promote <id> -- Make admin\n"
-                f"  /demote <id>  -- Remove admin\n"
-                f"  /sig         -- Show signatures\n"
             )
         else:
             text = (
@@ -417,7 +479,6 @@ class Engine:
             f"  ▸ Blocked bot    : `{s['blocked']}`\n"
             f"  ▸ Total messages : `{s['total_messages']}`\n"
             f"  ▸ Broadcasts     : `{s['broadcasts']}`\n"
-            f"\n  ✦ Powered by PHEONIX14"
         )
         await update.message.reply_text(text, parse_mode=ParseMode.MARKDOWN)
 
@@ -510,6 +571,14 @@ class Engine:
         try:
             uid  = int(ctx.args[0])
             card = self.manager.user_card(uid)
+            try:
+                photos = await ctx.bot.get_user_profile_photos(uid, limit=1)
+                if photos and photos.photos:
+                    pfp = photos.photos[0][-1].file_id
+                    await update.message.reply_photo(pfp, caption=card, parse_mode=ParseMode.MARKDOWN)
+                    return
+            except TelegramError:
+                pass
             await update.message.reply_text(card, parse_mode=ParseMode.MARKDOWN)
         except ValueError:
             await update.message.reply_text(f"{self.S_ERR} Invalid user ID.")
@@ -628,8 +697,6 @@ class Engine:
             return
         text = (
             f"{self.S_SIG} *ZECHO Signatures*\n\n"
-            f"  ▸ Author   : `PHEONIX14`\n"
-            f"  ▸ GitHub   : `github.com/PHEONIX14`\n"
             f"  ▸ Engine   : `ZCH-ENG-PH14-2026`\n"
             f"  ▸ Manager  : `ZCH-MGR-PH14-2026`\n"
             f"  ▸ Plugin   : `ZCH-PLG-PH14-2026`\n"
@@ -836,3 +903,70 @@ class Engine:
             )
         except TelegramError as e:
             await update.effective_message.reply_text(f"{self.S_ERR} Error: {e}")
+
+    async def _cmd_history(self, update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+        """Show recent chat history with a user. Admin only."""
+        if not self._is_admin(update.effective_user.id):
+            return
+
+        uid = None
+        # if replying to a message, look up the user from thread
+        if update.effective_message.reply_to_message:
+            uid = self.manager.get_thread(
+                update.effective_message.reply_to_message.message_id
+            )
+
+        # if @username provided
+        if not uid and ctx.args:
+            target = ctx.args[0].lstrip("@").lower()
+            u = self.manager.find_by_username(target)
+            if u:
+                uid = u["id"]
+            else:
+                await update.effective_message.reply_text(
+                    f"{self.S_ERR} User `@{target}` not found.",
+                    parse_mode=ParseMode.MARKDOWN
+                )
+                return
+
+        if not uid:
+            await update.effective_message.reply_text(
+                f"{self.S_ERR} Reply to a message or provide @username.",
+                parse_mode=ParseMode.MARKDOWN
+            )
+            return
+
+        u = self.manager.get_user(uid)
+        if not u:
+            await update.effective_message.reply_text(
+                f"{self.S_ERR} User `{uid}` not found.",
+                parse_mode=ParseMode.MARKDOWN
+            )
+            return
+
+        name = f"{u.get('first_name','')} {u.get('last_name','') or ''}".strip() or str(uid)
+        uname = f"@{u['username']}" if u.get("username") else ""
+        history = self.manager.get_history(uid, limit=20)
+
+        if not history:
+            await update.effective_message.reply_text(
+                f"{self.S_NOTE} No chat history for *{name}*{ ' ('+uname+')' if uname else '' }.",
+                parse_mode=ParseMode.MARKDOWN
+            )
+            return
+
+        lines = [f"{self.S_USER} *Chat History*  —  {name}{' ('+uname+')' if uname else ''}"]
+        lines.append(f"{'─'*28}")
+        for entry in history:
+            ts = datetime.fromtimestamp(entry["time"], tz=timezone.utc).strftime("%H:%M")
+            icon = "◗" if entry["role"] == "user" else "◖"
+            text = entry.get("text", "") or ""
+            if len(text) > 100:
+                text = text[:100] + "…"
+            lines.append(f"  {icon} [{ts}] {text}")
+        lines.append(f"{'─'*28}")
+        lines.append(f"  ▸ Total: {len(history)} messages")
+
+        await update.effective_message.reply_text(
+            "\n".join(lines), parse_mode=ParseMode.MARKDOWN
+        )

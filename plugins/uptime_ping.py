@@ -1,8 +1,6 @@
 # ============================================================
 #  ZECHO Plugin — Uptime & Ping
 #  Example plugin bundled with ZECHO
-#
-#  © @PHEONIX14  |  github.com/PHEONIX14
 # ============================================================
 """
 A simple example plugin demonstrating the ZECHO plugin API.
@@ -17,7 +15,6 @@ from plugin import ZECHOPlugin
 plugin = ZECHOPlugin(
     name        = "uptime_ping",
     version     = "1.0",
-    author      = "@PHEONIX14",
     description = "Ping and uptime commands",
 )
 
