@@ -35,3 +35,121 @@
 2026-06-24 22:02:52  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
 └────────────────────────────────────────────────────
 2026-06-24 22:03:05  [WAR]  zecho.keepalive               Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.
+2026-06-24 22:04:36  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:04:36  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:04:36  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive server started on port 8080
+2026-06-24 22:04:36  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:04:37  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:04:37  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:04:38  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:04:38  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:04:38  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:04:38  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:04:38  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:04:51  [INF]  zecho.keepalive               Self-pinger: Active. Pinging http://127.0.0.1:8080/ping every 10 minutes to stay awake.
+2026-06-24 22:06:34  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:06:34  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:06:34  [INF]  zecho.keepalive               AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)
+2026-06-24 22:06:34  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive servers: Flask=:8080  AWAKE=:8085  PingLoop=active
+2026-06-24 22:06:34  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:06:34  [INF]  zecho.keepalive               AWAKE: Dashboard → http://0.0.0.0:8085
+2026-06-24 22:06:35  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:06:35  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:06:36  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:06:36  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:06:36  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:06:36  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:06:37  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:06:49  [INF]  zecho.keepalive               Self-pinger: Pinging http://127.0.0.1:8080/ping every 10 min
+2026-06-24 22:07:09  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:07:09  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:07:09  [INF]  zecho.keepalive               AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)
+2026-06-24 22:07:09  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive servers: Flask=:8080  AWAKE=:8085  PingLoop=active
+2026-06-24 22:07:09  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:07:09  [INF]  zecho.keepalive               AWAKE: Dashboard → http://0.0.0.0:8085
+2026-06-24 22:07:10  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:07:10  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:07:10  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:07:10  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:07:10  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:07:10  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:07:11  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:07:24  [INF]  zecho.keepalive               Self-pinger: Pinging http://127.0.0.1:8080/ping every 10 min
+2026-06-24 22:08:36  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:08:36  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:08:36  [INF]  zecho.keepalive               AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)
+2026-06-24 22:08:36  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive servers: Flask=:8080  AWAKE=:8085  PingLoop=active
+2026-06-24 22:08:36  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:08:36  [INF]  zecho.keepalive               AWAKE: Dashboard → http://0.0.0.0:8085
+2026-06-24 22:08:37  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:08:37  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:08:40  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:08:40  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:08:40  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:08:40  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:08:40  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:08:51  [INF]  zecho.keepalive               Self-pinger: Pinging http://127.0.0.1:8080/ping every 10 min
+2026-06-24 22:13:26  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:13:26  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:13:26  [INF]  zecho.keepalive               AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)
+2026-06-24 22:13:26  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive servers: Flask=:8080  AWAKE=:8085  PingLoop=active
+2026-06-24 22:13:26  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:13:26  [INF]  zecho.keepalive               AWAKE: Dashboard → http://0.0.0.0:8085
+2026-06-24 22:13:27  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:13:27  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:13:28  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:13:28  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:13:28  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:13:28  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:13:28  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:13:41  [INF]  zecho.keepalive               Self-pinger: Pinging http://127.0.0.1:8080/ping every 10 min
+2026-06-24 22:14:57  [INF]  zecho.manager                 [ZCH-MGR-PH14-2026] Manager ready  |  backend=json  |  admins=1 account(s)
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;51m┌── ZECHO starting ──────────────────────────────────────[0m
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;240m│  Module  : ZCH-ZERO-PH14-2026[0m
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;51m│  Token   : 8968047689…TKmac[0m
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;141m│  Admins  : 10 account(s)[0m
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;240m│  Port    : 8080  (keep-alive)[0m
+2026-06-24 22:14:57  [INF]  zecho.zero                    [38;5;51m└────────────────────────────────────────────────────────[0m
+2026-06-24 22:14:57  [INF]  zecho.keepalive               AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)
+2026-06-24 22:14:57  [INF]  zecho.keepalive               [ZCH-KA-PH14-2026] Keep-alive servers: Flask=:8080  AWAKE=:8085  PingLoop=active
+2026-06-24 22:14:57  [INF]  zecho.zero                    Keep-alive server started — status page is live
+2026-06-24 22:14:57  [INF]  zecho.keepalive               AWAKE: Dashboard → http://0.0.0.0:8085
+2026-06-24 22:14:58  [INF]  zecho.engine                  [ZCH-ENG-PH14-2026] Application built
+2026-06-24 22:14:58  [INF]  zecho.zero                    Starting POLLING mode — bot is listening for updates
+2026-06-24 22:14:59  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] Integrity snapshot taken — 5 files
+2026-06-24 22:14:59  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Plugin loaded: uptime_ping v1.0  (2 handlers)
+2026-06-24 22:14:59  [INF]  zecho.plugin                  [ZCH-PLG-PH14-2026] Loaded 1 plugins: ['uptime_ping']
+2026-06-24 22:14:59  [INF]  zecho.zeroengine              [ZCH-ZEG-PH14-2026] ZeroEngine startup  —  
+2026-06-24 22:14:59  [INF]  zecho.zero                    ┌── BOT LIVE ─────────────────────────────────────────
+└────────────────────────────────────────────────────
+2026-06-24 22:15:12  [INF]  zecho.keepalive               Self-pinger: Pinging http://127.0.0.1:8080/ping every 10 min

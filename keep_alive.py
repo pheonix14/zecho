@@ -12,11 +12,15 @@ On Render (free tier) this prevents the dyno from sleeping.
 
 Point UptimeRobot at:   https://your-app.onrender.com/health
 Status page lives at:   https://your-app.onrender.com/
+
+Also launches the AWAKE multi-pulse engine (pings other sites + itself)
+on a separate WSGI server (port 8085) so the bot never sleeps.
 """
 
 from __future__ import annotations
 
 import os
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -83,7 +87,6 @@ def health():
         "status":   "alive",
         "bot":      _state["bot_name"],
         "uptime":   _uptime_str(),
-        "author":   _AUTHOR,
         "tampered": _state["tampered"],
     }), 200
 
@@ -94,27 +97,66 @@ def ping():
     return "pong", 200
 
 
+# ── AWAKE integration ───────────────────────────────────────
+_AWAKE_PORT = 8085
+_awake_ready = False
+
+def _start_awake(awake_port: int):
+    """Import awake.main to start its ping engine, then launch its WSGI server."""
+    global _awake_ready
+
+    awake_dir = os.path.join(os.path.dirname(__file__), "awake")
+    if not os.path.isdir(awake_dir):
+        _log("AWAKE: Directory not found, skipping")
+        return
+
+    sys.path.insert(0, os.path.dirname(awake_dir))
+    try:
+        import awake.main as awake_mod
+
+        # threads already started at import — PingLoop & SelfPingLoop
+        _log("AWAKE: Ping engine threads started (PingLoop + SelfPingLoop)")
+
+        # launch awake WSGI on its own port
+        def _run_awake_wsgi():
+            from wsgiref.simple_server import make_server
+            import logging as _log2
+            _log2.getLogger("werkzeug").setLevel(_log2.WARNING)
+            _log(f"AWAKE: Dashboard → http://0.0.0.0:{awake_port}")
+            with make_server("0.0.0.0", awake_port, awake_mod.app) as srv:
+                _awake_ready = True
+                srv.serve_forever()
+
+        t = threading.Thread(target=_run_awake_wsgi, daemon=True, name="zecho-awake-wsgi")
+        t.start()
+
+    except Exception as e:
+        _log(f"AWAKE: Failed to start — {e}")
+
+
+def _log(msg: str):
+    import logging
+    logging.getLogger("zecho.keepalive").info(msg)
+
+
+# ── keep-alive self-pinger ──────────────────────────────────
 def _self_ping_loop():
     """Background thread to ping the web app periodically so Render free tier won't sleep."""
-    time.sleep(15)
-
-    url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_URL")
     import logging
     logger = logging.getLogger("zecho.keepalive")
 
-    if not url:
-        logger.warning("Self-pinger: Neither RENDER_EXTERNAL_URL nor WEBHOOK_URL is set. Cannot ping self.")
-        return
+    port = int(os.getenv("PORT", 8080))
+    time.sleep(15)
 
+    url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_URL") or f"http://127.0.0.1:{port}"
     url = url.rstrip("/")
     ping_url = f"{url}/ping"
-    logger.info(f"Self-pinger: Active. Pinging {ping_url} every 10 minutes to stay awake.")
+    logger.info(f"Self-pinger: Pinging {ping_url} every 10 min")
 
     import urllib.request
     while True:
         try:
             time.sleep(600)
-            logger.info("Self-pinger: Ping target...")
             req = urllib.request.Request(
                 ping_url,
                 headers={"User-Agent": "ZECHO-Self-Pinger/1.0.0"}
@@ -131,13 +173,13 @@ def _self_ping_loop():
 # ── launcher ─────────────────────────────────────────────────
 def keep_alive():
     """
-    Start the Flask server in a daemon thread.
+    Start Flask server + AWAKE multi-pulse engine + self-pinger.
     Call this from zero.py before bot.run_polling().
     """
     port = int(os.getenv("PORT", 8080))
 
+    # 1. Flask status server (port 8080)
     def _run():
-        # suppress Flask's noisy startup banner
         import logging as _log
         _log.getLogger("werkzeug").setLevel(_log.WARNING)
         app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)
@@ -145,10 +187,15 @@ def keep_alive():
     thread = threading.Thread(target=_run, daemon=True, name="zecho-keepalive")
     thread.start()
 
+    # 2. Self-pinger (pings our own /ping)
     pinger = threading.Thread(target=_self_ping_loop, daemon=True, name="zecho-self-pinger")
     pinger.start()
 
+    # 3. AWAKE multi-pulse engine (pings other sites + itself every second)
+    _start_awake(_AWAKE_PORT)
+
     import logging
     logging.getLogger("zecho.keepalive").info(
-        f"[{_MODULE_ID}] Keep-alive server started on port {port}"
+        f"[{_MODULE_ID}] Keep-alive servers: "
+        f"Flask=:{port}  AWAKE=:{_AWAKE_PORT}  PingLoop=active"
     )

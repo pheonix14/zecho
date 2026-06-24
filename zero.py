@@ -15,6 +15,7 @@ import logging
 import os
 import sys
 import time
+import webbrowser
 from pathlib import Path
 
 # Force UTF-8 on Windows so block-art Unicode prints correctly
@@ -83,12 +84,11 @@ class _C:
 #  Pixelized Banner  (printed once at boot)
 # ═══════════════════════════════════════════════════════════
 _ZECHO_PIXEL = r"""
-██████╗ ██╗  ██╗███████╗ ██████╗██╗  ██╗ ██████╗
-╚══███╔╝██║  ██║██╔════╝██╔════╝██║  ██║██╔═══██╗
-  ███╔╝ ███████║█████╗  ██║     ███████║██║   ██║
- ███╔╝  ██╔══██║██╔══╝  ██║     ██╔══██║██║   ██║
-███████╗██║  ██║███████╗╚██████╗██║  ██║╚██████╔╝
-╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝"""
+ __________ ____ _   _  ___ 
+|__  / ____/ ___| | | |/ _ \
+  / /|  _|| |   | |_| | | | |
+ / /_| |__| |___|  _  | |_| |
+/____|_____\____|_| |_|\___/"""
 
 def _print_banner():
     """Print the glorious coloured pixelized boot banner."""
@@ -361,6 +361,8 @@ class ZECHO:
             from keep_alive import keep_alive
             keep_alive()
             log.info("Keep-alive server started — status page is live")
+            port = int(os.getenv("PORT", 8080))
+            webbrowser.open(f"http://127.0.0.1:{port}")
         except Exception as e:
             log.warning(f"Keep-alive unavailable: {e}")
 

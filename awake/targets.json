@@ -1,0 +1,29 @@
+{
+  "self_url": null,
+  "targets": [
+    {
+      "url": "https://xtreme-f6jh.onrender.com",
+      "pings": 3,
+      "success": 0,
+      "last_ping": "22:16:00",
+      "is_active": true,
+      "label": "CORE PULSE"
+    },
+    {
+      "url": "https://xtreme-f6jh.onrender.com/hook",
+      "pings": 3,
+      "success": 0,
+      "last_ping": "22:16:00",
+      "is_active": true,
+      "label": "TELEMETRY HOOK"
+    },
+    {
+      "url": "http://localhost:8085",
+      "pings": 3,
+      "success": 3,
+      "last_ping": "22:15:59",
+      "is_active": true,
+      "label": ""
+    }
+  ]
+}
