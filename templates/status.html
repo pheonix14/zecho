@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="30" />
+  <title>ZECHO Status -- @PHEONIX14</title>
+  <meta name="description" content="ZECHO Telegram Bot live status dashboard -- built by @PHEONIX14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: #05070a;
+      color: #00ff66;
+      font-family: 'Share Tech Mono', monospace;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.4;
+    }
+
+    /* ── Terminal Container ──────────────────────────────── */
+    .term-container {
+      width: 100%;
+      max-width: 800px;
+      border: 1px solid #1f3322;
+      background-color: #020305;
+      padding: 1.5rem;
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.1);
+    }
+
+    /* ── ASCII Art Logo ──────────────────────────────────── */
+    .ascii-logo {
+      color: #00ff66;
+      white-space: pre;
+      font-size: clamp(0.35rem, 1vw, 0.7rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      text-align: left;
+      user-select: none;
+    }
+
+    /* ── Terminal UI Elements ────────────────────────────── */
+    .line {
+      margin-bottom: 0.6rem;
+    }
+    .prompt {
+      color: #00ffff;
+    }
+    .accent {
+      color: #ffff00;
+    }
+    .danger {
+      color: #ff3333;
+      font-weight: bold;
+    }
+    .success {
+      color: #00ff66;
+    }
+    .muted {
+      color: #557766;
+    }
+    .divider {
+      color: #1f3322;
+      margin: 1rem 0;
+      user-select: none;
+    }
+
+    /* ── Metrics Grid ────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      border: 1px dashed #1f3322;
+      padding: 0.8rem;
+      background-color: #040609;
+    }
+    .label {
+      color: #557766;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+    .value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff66;
+    }
+
+    /* ── System Info Rows ────────────────────────────────── */
+    .info-group {
+      margin-top: 1rem;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #122015;
+      padding: 0.4rem 0;
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-row .k {
+      color: #557766;
+    }
+    .info-row .v {
+      color: #e0e0e0;
+    }
+    .info-row .v a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+    .info-row .v a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Responsive adjustments ──────────────────────────── */
+    @media (max-width: 480px) {
+      .info-row {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="term-container">
+  
+  <!-- ASCII Logo -->
+  <div class="ascii-logo">
+██████╗ ██╗  ██╗███████╗ ██████╗██╗  ██╗ ██████╗
+╚══███╔╝██║  ██║██╔════╝██╔════╝██║  ██║██╔═══██╗
+  ███╔╝ ███████║█████╗  ██║     ███████║██║   ██║
+ ███╔╝  ██╔══██║██╔══╝  ██║     ██╔══██║██║   ██║
+███████╗██║  ██║███████╗╚██████╗██║  ██║╚██████╔╝
+╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝</div>
+
+  <div class="line"><span class="prompt">zecho@pheonix14:~$</span> ./show-status --live</div>
+  <div class="divider">======================================================================</div>
+
+  <!-- Tamper warning (only shown if tampered) -->
+  {% if tampered %}
+  <div class="line danger">
+    [!] INTEGRITY VIOLATION DETECTED -- unauthorised modification of core files.
+    This bot is owned by {{ author }} ({{ github }}).
+  </div>
+  <div class="divider">======================================================================</div>
+  {% endif %}
+
+  <div class="line">System Status : <span class="success">ONLINE</span></div>
+  <div class="line">Uptime        : <span>{{ uptime }}</span></div>
+  <div class="line">Bot Handle    : <span>@{{ bot_user }}</span></div>
+  <div class="line">Timestamp     : <span>{{ timestamp }}</span></div>
+
+  <div class="divider">----------------------------------------------------------------------</div>
+
+  <!-- Stats grid -->
+  <div class="grid">
+    <div class="card">
+      <div class="label">Total Users</div>
+      <div class="value">[{{ total_users }}]</div>
+    </div>
+    <div class="card">
+      <div class="label">Active Today</div>
+      <div class="value">[{{ active_today }}]</div>
+    </div>
+    <div class="card">
+      <div class="label">Messages</div>
+      <div class="value">[{{ total_messages }}]</div>
+    </div>
+    <div class="card">
+      <div class="label">Broadcasts</div>
+      <div class="value">[{{ broadcasts }}]</div>
+    </div>
+  </div>
+
+  <div class="divider">----------------------------------------------------------------------</div>
+
+  <!-- Info panel -->
+  <div class="info-group">
+    <div class="line">[System Information]</div>
+    <div class="info-row">
+      <span class="k">Bot Name</span>
+      <span class="v">{{ bot_name }}</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Version</span>
+      <span class="v">{{ version }}</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Integrity Check</span>
+      <span class="v {% if tampered %}danger{% else %}success{% endif %}">
+        {{ 'VIOLATED' if tampered else 'VERIFIED' }}
+      </span>
+    </div>
+    <div class="info-row">
+      <span class="k">Health Endpoint</span>
+      <span class="v success">/health -- 200 OK</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Keep-Alive Engine</span>
+      <span class="v success">Active (Self Pinger Enabled)</span>
+    </div>
+    <div class="info-row">
+      <span class="k">Author</span>
+      <span class="v">{{ author }}</span>
+    </div>
+    <div class="info-row">
+      <span class="k">GitHub Repository</span>
+      <span class="v"><a href="https://{{ github }}" target="_blank" rel="noopener">{{ github }}</a></span>
+    </div>
+  </div>
+
+  <div class="divider">======================================================================</div>
+  
+  <div class="line muted" style="text-align: center; font-size: 0.8rem;">
+    Page auto-refreshes every 30 seconds.
+  </div>
+  
+  <div class="line muted" style="text-align: center; font-size: 0.75rem; margin-top: 1rem;">
+    Made by @PHEONIX14 | github.com/PHEONIX14 | ZCH-KA-PH14-2026
+  </div>
+
+</div>
+</body>
+</html>

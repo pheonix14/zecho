@@ -1,0 +1,55 @@
+# ================================================================
+#  render.yaml  --  ZECHO One-Click Render Deployment Blueprint
+#  PHEONIX14  |  github.com/PHEONIX14
+# ================================================================
+#
+#  HOW TO USE:
+#  1. Push this repo to GitHub
+#  2. Go to dashboard.render.com -> New -> Blueprint
+#  3. Connect your GitHub repo
+#  4. Set environment variables BOT_TOKEN and ADMIN_IDS
+#  5. Click Deploy  -- done, one click!
+#
+# ================================================================
+
+services:
+  - type: web
+    name: zecho
+    runtime: python
+    region: singapore         # closest to most users; change freely
+    plan: free                # upgrade to starter for always-on
+    branch: main
+
+    buildCommand: pip install -r requirements.txt
+
+    # main.py is the single Render entry point
+    startCommand: python main.py
+
+    # Health check -- UptimeRobot should also ping this
+    healthCheckPath: /health
+
+    envVars:
+      # ── REQUIRED -- set these in Render dashboard ────────────
+      - key: BOT_TOKEN
+        sync: false           # never auto-synced, must be set manually
+
+      - key: ADMIN_IDS
+        sync: false           # your Telegram user ID(s), comma-separated
+
+      # ── Auto-set by Render ───────────────────────────────────
+      - key: PORT
+        generateValue: false  # Render injects this automatically
+
+      # ── Encoding fix (critical for Unicode banner on Linux) ──
+      - key: PYTHONIOENCODING
+        value: utf-8
+
+      - key: PYTHONUTF8
+        value: "1"
+
+      # ── Bot identity (safe to leave as-is) ──────────────────
+      - key: BOT_NAME
+        value: ZECHO
+
+      - key: BOT_USERNAME
+        value: WDWEFQ3BOT
