@@ -356,15 +356,18 @@ class ZECHO:
         # ── 3. Startup info lines ────────────────────────────
         _startup_lines()
 
-        # ── 4. Keep-alive web server ─────────────────────────
-        try:
-            from keep_alive import keep_alive
-            keep_alive()
-            log.info("Keep-alive server started — status page is live")
-            port = int(os.getenv("PORT", 8080))
-            webbrowser.open(f"http://127.0.0.1:{port}")
-        except Exception as e:
-            log.warning(f"Keep-alive unavailable: {e}")
+        # ── 4. Keep-alive web server (optional) ──────────────
+        if os.getenv("ENABLE_WEB_UI", "1").strip().lower() in ("1", "true", "yes"):
+            try:
+                from keep_alive import keep_alive
+                keep_alive()
+                log.info("Keep-alive server started — status page is live")
+                port = int(os.getenv("PORT", 8080))
+                webbrowser.open(f"http://127.0.0.1:{port}")
+            except Exception as e:
+                log.warning(f"Keep-alive unavailable: {e}")
+        else:
+            log.info("Web UI / keep-alive disabled (ENABLE_WEB_UI=0)")
 
         # ── 5. Build PTB application ─────────────────────────
         app = self._engine.build()

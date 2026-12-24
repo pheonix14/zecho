@@ -38,6 +38,7 @@ import asyncio
 import logging
 import os
 import time
+from pathlib import Path
 from datetime import datetime, timezone
 from collections import defaultdict, deque
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -70,6 +71,41 @@ _MODULE_ID = "ZCH-ENG-PH14-2026"
 # ─────────────────────────────────────────────────────────────
 
 log = logging.getLogger("zecho.engine")
+
+
+def _upsert_env_admin_id(uid: int, env_path: Optional[Path] = None) -> str:
+    """Persist ``uid`` into ``ADMIN_IDS`` inside the target ``.env`` file."""
+    path = Path(env_path) if env_path is not None else Path(os.getenv("ENV_FILE", ".env"))
+    uid_str = str(int(uid))
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+
+    updated = False
+    joined = uid_str
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in line:
+            continue
+        key, _, raw_val = line.partition("=")
+        if key.strip() != "ADMIN_IDS":
+            continue
+        # Strip surrounding quotes when parsing existing comma-separated IDs.
+        cleaned = raw_val.strip().strip("'\"")
+        ids = [tok.strip() for tok in cleaned.split(",") if tok.strip()]
+        if uid_str not in ids:
+            ids.append(uid_str)
+        joined = ",".join(ids)
+        lines[idx] = f"ADMIN_IDS={joined}"
+        updated = True
+        break
+
+    if not updated:
+        lines.append(f"ADMIN_IDS={uid_str}")
+        joined = uid_str
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.environ["ADMIN_IDS"] = joined
+    return joined
 
 
 # =============================================================
@@ -146,7 +182,20 @@ class Engine:
 
     # ── build PTB application ─────────────────────────────────
     def build(self) -> Application:
-        self._app = Application.builder().token(self._token).build()
+        try:
+            timeout = max(5.0, float(os.getenv("TELEGRAM_TIMEOUT", "30") or "30"))
+        except ValueError:
+            timeout = 30.0
+        self._app = (
+            Application.builder()
+            .token(self._token)
+            .connect_timeout(timeout)
+            .read_timeout(timeout)
+            .write_timeout(timeout)
+            .get_updates_connect_timeout(timeout)
+            .get_updates_read_timeout(max(timeout, 45.0))
+            .build()
+        )
         self._app.add_error_handler(self._on_error)
 
         cmds = [
@@ -376,15 +425,71 @@ class Engine:
     # ==========================================================
     #  Callback handler  (inline buttons)
     # ==========================================================
+    async def _handle_help_admin_callback(self, query, clicker_uid: int, data: str):
+        """Handle Yes/No inline buttons from /help admin ID setup."""
+        parts = data.split(":")
+        if len(parts) != 3 or parts[1] not in ("yes", "no") or not parts[2].isdigit():
+            await query.answer(f"{self.S_ERR} Invalid action.", show_alert=True)
+            return
+
+        action = parts[1]
+        target_uid = int(parts[2])
+        if clicker_uid != target_uid:
+            await query.answer(f"{self.S_ERR} This button is not for you.", show_alert=True)
+            return
+
+        await query.answer()
+
+        if action == "no":
+            await query.edit_message_text(
+                f"{self.S_WARN} Cancelled. User ID `{target_uid}` was not set.",
+                parse_mode=ParseMode.MARKDOWN,
+                reply_markup=None,
+            )
+            return
+
+        try:
+            _upsert_env_admin_id(target_uid)
+        except OSError as exc:
+            log.error(f"Failed to update ADMIN_IDS in .env for {target_uid}: {exc}")
+            await query.edit_message_text(
+                f"{self.S_ERR} Failed to save admin ID `{target_uid}` to `.env`.",
+                parse_mode=ParseMode.MARKDOWN,
+                reply_markup=None,
+            )
+            return
+
+        if query.from_user:
+            self.manager.touch_user(query.from_user)
+        self.manager.promote(target_uid)
+        if hasattr(self.manager, "_admin_ids") and target_uid not in self.manager._admin_ids:
+            self.manager._admin_ids.append(target_uid)
+        if target_uid not in self._admins:
+            self._admins.append(target_uid)
+
+        log.info(f"Admin ID set via /help callback: {target_uid}")
+        await query.edit_message_text(
+            f"{self.S_OK} Admin ID set to `{target_uid}`.",
+            parse_mode=ParseMode.MARKDOWN,
+            reply_markup=None,
+        )
+
     async def _on_callback(self, update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         query     = update.callback_query
         uid_admin = update.effective_user.id
-        await query.answer()
 
         # deduplicate
         if update.update_id in self._seen_updates:
+            await query.answer()
             return
         self._seen_updates.add(update.update_id)
+
+        data = query.data or ""
+        if data.startswith("help_admin:"):
+            await self._handle_help_admin_callback(query, uid_admin, data)
+            return
+
+        await query.answer()
 
         if not self._is_admin(uid_admin):
             await query.answer(f"{self.S_ERR} Admins only.", show_alert=True)
@@ -465,7 +570,24 @@ class Engine:
         await update.message.reply_text(text, parse_mode=ParseMode.MARKDOWN)
 
     async def _cmd_help(self, update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-        await self._cmd_start(update, ctx)
+        msg = update.effective_message
+        user = update.effective_user
+        if not msg or not user:
+            return
+
+        self.manager.touch_user(user)
+        uid = user.id
+        keyboard = InlineKeyboardMarkup([[
+            InlineKeyboardButton("[ Yes ]", callback_data=f"help_admin:yes:{uid}"),
+            InlineKeyboardButton("[ No ]",  callback_data=f"help_admin:no:{uid}"),
+        ]])
+        await msg.reply_text(
+            f"{self.S_BRAND} *Help — Admin Setup*\n\n"
+            f"This is your user ID: `{uid}`\n\n"
+            f"Shall I set it?",
+            parse_mode=ParseMode.MARKDOWN,
+            reply_markup=keyboard,
+        )
 
     async def _cmd_stats(self, update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         if not self._is_admin(update.effective_user.id):
